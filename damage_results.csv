@@ -1,0 +1,27 @@
+family,damage,cells,patterns,dr_min,dr_mean,dr_max,prod,rs,closed_form
+A scratch,"axis-parallel segment, 2 cells",2,54,1.0000,1.0000,1.0000,1.0000,1.0000,
+A scratch,"axis-parallel rod, 3 cells",3,27,1.0000,1.0000,1.0000,1.0000,1.0000,
+A scratch,"in-plane diagonal, 2 cells",2,72,1.0000,1.0000,1.0000,1.0000,1.0000,
+A scratch,"in-plane diagonal, 3 cells",3,18,1.0000,1.0000,1.0000,1.0000,1.0000,
+A scratch,"space diagonal, 3 cells",3,4,0.7500,0.7500,0.7500,1.0000,1.0000,
+B delamination,2x2 patch of a slab,4,36,1.0000,1.0000,1.0000,1.0000,1.0000,
+B delamination,2x3 patch of a slab,6,36,1.0000,1.0000,1.0000,1.0000,1.0000,
+B delamination,whole slab (3x3),9,9,1.0000,1.0000,1.0000,1.0000,1.0000,
+B delamination,2x2x2 block,8,8,0.0000,0.0000,0.0000,0.0000,1.0000,
+B delamination,two adjacent slabs (3x3x2),18,6,0.0000,0.0000,0.0000,0.0000,0.0000,
+C cluster,"connected cluster, 2 cells",2,10000,1.0000,1.0000,1.0000,1.0000,1.0000,
+C cluster,"connected cluster, 3 cells",3,10000,1.0000,1.0000,1.0000,1.0000,1.0000,
+C cluster,"connected cluster, 4 cells",4,10000,0.9300,0.9338,0.9389,1.0000,1.0000,
+C cluster,"connected cluster, 5 cells",5,10000,0.7751,0.7850,0.7911,1.0000,1.0000,
+C cluster,"connected cluster, 6 cells",6,10000,0.5476,0.5577,0.5678,1.0000,1.0000,
+C cluster,"connected cluster, 7 cells",7,10000,0.3044,0.3155,0.3248,1.0000,1.0000,
+C cluster,"connected cluster, 8 cells",8,10000,0.1173,0.1264,0.1346,0.9978,1.0000,
+C cluster,"connected cluster, 9 cells",9,10000,0.0224,0.0276,0.0313,0.9927,1.0000,
+C cluster,"connected cluster, 10 cells",10,10000,0.0000,0.0000,0.0000,0.9834,0.0000,
+C cluster,"connected cluster, 11 cells",11,10000,0.0000,0.0000,0.0000,0.9571,0.0000,
+C cluster,"connected cluster, 12 cells",12,10000,0.0000,0.0000,0.0000,0.9188,0.0000,
+D uniform,all 2-subsets of cells,2,351,0.9231,0.9231,0.9231,1.0000,1.0000,0.9231
+D uniform,all 3-subsets of cells,3,2925,0.7754,0.7754,0.7754,1.0000,1.0000,0.7754
+D uniform,all 4-subsets of cells,4,17550,0.5815,0.5815,0.5815,1.0000,1.0000,0.5815
+D uniform,all 5-subsets of cells,5,80730,0.3793,0.3793,0.3793,1.0000,1.0000,0.3793
+D uniform,all 6-subsets of cells,6,296010,0.2069,0.2069,0.2069,1.0000,1.0000,0.2069

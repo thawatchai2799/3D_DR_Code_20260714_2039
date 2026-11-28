@@ -5,14 +5,14 @@ Repository: https://github.com/thawatchai2799/3D_DR_Code_20260714_2039
 Reproduces every numerical and structural claim in
 
 > T. Chomsiri and W. Sriphum,
-> *Generalizing DR Code to Three Dimensions: Combinatorial Structure,
-> Group-Theoretic Analysis, and Storage Implications of the 3x3x3 DR Code*,
+> *A Three-Dimensional XOR-Parity Array Code Tolerating Any Lost Rod or Slab:
+> Recoverability Criterion, Exact Enumeration, Symmetry Group, and Compact Template Storage*,
 > submitted for publication, 2026.
 
 ## Requirements
 
-Python 3.9 or later. All three scripts use the standard library only, so there is
-nothing to install.
+Python 3.9 or later. All four verification scripts use the standard library only, so there is
+nothing to install. (`make_figure_10.py`, which only redraws Figure 10 from `damage_results.csv`, needs matplotlib.)
 
 ## Run
 
@@ -27,6 +27,7 @@ or individually
 python3 verify_3d_recovery.py
 python3 verify_3d_group.py
 python3 verify_3d_round2.py
+python3 verify_3d_damage.py
 ```
 
 Combined runtime is about a minute. Each script compares every value it
@@ -44,19 +45,38 @@ main scripts:
 | 40 partitions into coordinate transversals when the role condition is dropped | Remark 1 |
 | 27 parity transversals and 21 partitions for the canonical role pattern rho_0, and 21 for every one of the 24 patterns | Theorem 2 |
 | the 21 partitions printed as the certificate of Appendix A | Appendix A |
-| 24 Latin cubes = 12 Latin squares x 2 discordant symbol-shifts | Section 2.2 |
+| 24 Latin cubes = 12 Latin squares x 2 discordant symbol-shifts | Section II-B |
 | the stabiliser of rho_0 has order 54 = 9 x 6 (sum-zero shifts x axis permutations), splits the 21 partitions into orbits of sizes 3 and 18, the three single-direction partitions are rows 1, 11, 21 of Table A1, and 141,120 = 20,160 + 120,960 | Proposition 2, Corollary 3 |
 | every parity transversal of rho_0 is an affine line (nine in each of three directions), the 21 partitions split 3 + 18 by direction, and 21 equals the number of tilings of the 3x3x3 array by 1x1x3 rods (1 + 12 + 8) | Lemma 3, Theorem 2(b) |
-| the canonical form (lexicographic minimum over the 1,296 images under G, and over the 48 images under O_h) is invariant on a sample, and its wall-clock cost per template is measured and printed together with the Python version and platform; about 1 ms under G and 0.03 ms under O_h in pure Python on a single core of a current x86-64 processor | Section 6.5 |
+| the canonical form (lexicographic minimum over the 1,296 images under G, and over the 48 images under O_h) is invariant on a sample, and its wall-clock cost per template is measured and printed together with the Python version and platform; about 1 ms under G and 0.03 ms under O_h in pure Python on a single core of a current x86-64 processor | Section VI-E |
 | the 12 Latin squares of order 3 are the affine squares sx + ty + c, one orbit under the planar group of order 72 and three orbits of size 4 under D_4; the 72 Graeco-Latin pairs are those with (s', t') != +-(s, t) and form one free orbit | Lemma 4 |
 | the 504 pairs (role pattern, partition) form two orbits under G x S_3 (sizes 72 and 432), so the templates form exactly two classes under G x S_3 x S_9, of sizes 72 x 9! and 432 x 9! | Corollary 4 |
-| damage beyond the 36 designed cases, for every (role pattern, partition): two rods decodable in 162 of 351 pairs (135 coplanar + 27 others), rod + slab in 54 of 243, two slabs never, k random cells with probability C(9,k) 3^k / C(27,k) (100%, 92.3%, 77.5%, ... for k = 1, 2, 3, ...) | Section 6.7 |
+| damage beyond the 36 designed cases, for every (role pattern, partition): two rods decodable in 162 of 351 pairs (135 coplanar + 27 others), rod + slab in 54 of 243, two slabs never, k random cells with probability C(9,k) 3^k / C(27,k) (100%, 92.3%, 77.5%, ... for k = 1, 2, 3, ...) | Section VI-H |
 
 Composition convention: `verify_3d_group.py` composes permutations from left to
 right (`compose(a, b)` applies `a` first and then `b`), which is the convention
 stated in the paper and used by GAP; under this convention
 `sigma_Rz sigma_Cx sigma_Rz^-1 = sigma_Cy^2`. Under right-to-left composition the
 same identity reads `sigma_Rz sigma_Cx sigma_Rz^-1 = sigma_Cy`.
+
+## Shaped-damage evaluation (`verify_3d_damage.py`)
+
+`verify_3d_damage.py` performs the evaluation of Section VI-G and produces the data of
+Figure 10. It compares three erasure codes of length 27 on geometric damage:
+
+| code | decodability test |
+|---|---|
+| 3D-DR code (18 + 9, rate 2/3) | Lemma 1 (every parity triple loses at most one block), for all 504 (role pattern, partition) pairs of Theorem 2 |
+| 3-D product of [3,2] single-parity codes (8 + 19, rate 8/27) | maximum-likelihood erasure decoding: erased columns of the parity-check matrix independent over GF(2) |
+| any [27,18] MDS code, e.g. Reed-Solomon | at most 9 erasures |
+
+Damage families: (A) scratches (axis-parallel and in-plane diagonal segments of 2 and 3 cells, space diagonals);
+(B) delamination (2x2 and 2x3 patches of a slab, whole slabs, 2x2x2 blocks, two adjacent slabs);
+(C) connected clusters of k = 2..12 cells grown by 6-neighbour adjacency (Monte Carlo, fixed seed, 10,000 per k);
+(D) all k-subsets of cells for k <= 6 (exhaustive; equals C(9,k) 3^k / C(27,k) exactly).
+Families A, B and D are exhaustive. Ten self-tests re-derive 504, the 36 designed cases, 162/351, 54/243, 0/36,
+the rank-19 parity-check matrix of the product code and the closed form of family D before any result is printed.
+The run takes about 15-30 s and writes `damage_results.csv`; `make_figure_10.py` redraws `figures/Figure_10_damage.png` from it.
 
 ## Relation to `DR27.py`
 
@@ -115,7 +135,7 @@ The erasure model and the enumeration against it.
 - **Part 6** verifies that the group of order 1,296 permutes the slabs, that
   the orbit of the explicit template has size 1,296, and that the orbit count
   is 141,120.
-- **Part 7** reproduces every storage figure of Section 6.1.
+- **Part 7** reproduces every storage figure of Section VI-A.
 
 ### `verify_3d_group.py`
 
@@ -144,19 +164,22 @@ The role-level and group-theoretic results.
 | `verify_3d_recovery.py` | erasure model, decoder, enumeration, orbits, storage |
 | `verify_3d_group.py` | role patterns, generators, group structure, Table 2, Burnside |
 | `DR27.py` | the original role-pattern enumerator (role level only), kept for the record |
-| `verify_3d_round2.py` | additional checks: Corollary 1 template, 40 partitions of Remark 1, 27/21 for every role pattern, Appendix A certificate, 24 = 12 x 2, stabiliser of order 54 and the 3 + 18 orbit split (Proposition 2), transversals = affine lines and the rod-tiling count 21 (Lemma 3, Theorem 2(b)), measured cost of the canonical form (Section 6.5), Lemma 4, Corollary 4 and the damage statistics of Section 6.7 |
-| `run_all.sh`, `run_all.bat` | run the three verification scripts in order |
-| `figures/` | the ten figures of the paper, each as a 600-dpi PNG and as a PDF (Figures 5, 6 and 9 are vector) |
+| `verify_3d_round2.py` | additional checks: Corollary 1 template, 40 partitions of Remark 1, 27/21 for every role pattern, Appendix A certificate, 24 = 12 x 2, stabiliser of order 54 and the 3 + 18 orbit split (Proposition 2), transversals = affine lines and the rod-tiling count 21 (Lemma 3, Theorem 2(b)), measured cost of the canonical form (Section VI-E), Lemma 4, Corollary 4 and the damage statistics of Section VI-H |
+| `verify_3d_damage.py` | shaped-damage evaluation of Section VI-G: scratches, delamination, connected clusters and all k-subsets, for the 3D-DR code (all 504 templates), the 3-D product code and an MDS code; writes `damage_results.csv` |
+| `make_figure_10.py` | redraws Figure 10 from `damage_results.csv` (matplotlib) |
+| `damage_results.csv` | output of `verify_3d_damage.py` as submitted |
+| `run_all.sh`, `run_all.bat` | run the verification scripts in order |
+| `figures/` | the ten figures of the paper, each as a 600-dpi PNG and as a PDF (Figures 5, 6, 9 and 10 are vector) |
 | `requirements.txt` | records that there are no dependencies |
 | `LICENSE` | MIT |
 | `README.md` | this document |
 
 ## Figures
 
-The `figures/` directory holds the nine figures of the submitted manuscript, named `Figure_01_cube` to `Figure_09_storage`.
+The `figures/` directory holds the ten figures of the submitted manuscript, named `Figure_01_cube` to `Figure_10_damage`.
 Every figure is provided as a 600-dpi PNG, identical to the image embedded in the
 manuscript, and as a PDF; Figures 5, 6 and 9 are vector PDFs produced by
-matplotlib (as is Figure 8), the others are the PNG embedded losslessly. Figures 5 and 6 were
+matplotlib (as are Figures 8 and 10), the others are the PNG embedded losslessly. Figures 5 and 6 were
 redrawn for the submitted version so that all block diagrams share one
 style (role colours A blue, B red, C green; erased blocks grey); their content
 is unchanged.
